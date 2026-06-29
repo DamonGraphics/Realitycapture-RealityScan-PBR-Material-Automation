@@ -1,0 +1,7 @@
+{
+    "Ground": {
+        "Scann": true,
+        "Blender": true,
+        "reproject": false
+    }
+}

@@ -8,9 +8,8 @@ from venv import create
 
 
 
-
 #Base
-ROOT_FOLDER = r"H:\Coding\RC Automation scripts\test"
+ROOT_FOLDER = r"H:\Coding\RC Automation scripts\ScanLib"
 surface_type = "Auto"
 offset = 2
 
@@ -201,7 +200,7 @@ for folder in folders:
             "-reprojectTexture",
             "Model 2",
             "Model 3",
-            str(xml),   # MUSS direkt hier sein
+            str (xml),   # MUSS direkt hier sein
 
 
             

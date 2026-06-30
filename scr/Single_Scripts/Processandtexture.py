@@ -7,7 +7,7 @@ RC_EXE = r"C:\Program Files\Epic Games\RealityScan_2.2\RealityScan.exe"
 
 Blender_EXE = r"C:\Program Files\Blender Foundation\Blender 5.0\blender.exe"
 
-ROOT_FOLDER = r"H:\Coding\RC Automation scripts\test"
+ROOT_FOLDER = r"H:\Coding\RC Automation scripts\ScanLib"
 
 TARGET_POLYS = 5_000_000
 

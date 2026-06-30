@@ -1,0 +1,8 @@
+{
+    "Wall": {
+        "Scann": false,
+        "Blender": false,
+        "reproject": false,
+        "done": false
+    }
+}

@@ -1,21 +1,162 @@
-
-
-body{
-
-
-    background-color: #9e3737;
-
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
 }
 
-
-.Title{
-
+body {
+    background: #1e1e1e;
     color: white;
+    padding: 25px;
+}
 
-    font-size: 50px;
+h1 {
+    margin-bottom: 20px;
+    font-size: 32px;
+}
 
-    text-align: center;
+/* LAYOUT */
+.container {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 20px;
+    align-items: start;
+}
 
-    font-family: 'Courier New', Courier, monospace;
+/* CARD */
+.card {
+    background: #2b2b2b;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
 
+/* HEADERS */
+h2 {
+    margin-bottom: 10px;
+}
+
+/* INPUTS */
+input, select {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #3b3b3b;
+    color: white;
+    width: 100%;
+    outline: none;
+}
+
+/* BUTTONS */
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #0078d4;
+    color: white;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #1991f0;
+}
+
+.secondary {
+    background: #555;
+}
+
+.secondary:hover {
+    background: #777;
+}
+
+/* TABLE (WICHTIG FÜR DEIN PROJECT UI) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #444;
+    font-size: 14px;
+}
+
+th {
+    color: #aaa;
+    font-weight: 600;
+}
+
+/* STATUS COLORS */
+.status-done {
+    color: #00ff88;
+}
+
+.status-running {
+    color: #ffcc00;
+}
+
+.status-error {
+    color: #ff4d4d;
+}
+
+/* CHECKBOX STYLE (optional nicer look) */
+input[type="checkbox"] {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+/* CONSOLE */
+#console {
+    background: #111;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 250px;
+    color: #00ff88;
+    font-family: Consolas, monospace;
+    white-space: pre-wrap;
+    overflow: auto;
+}
+
+.table-card {
+    height: 46vh;              /* 👈 gesamte Card bleibt fix hoch */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Wrapper übernimmt Scroll */
+.table-wrapper {
+    flex: 1;                   /* nimmt alle freie Höhe ein */
+    overflow-y: auto;         /* 👈 SCROLL aktiv */
+    border-radius: 8px;
+    border: 1px solid #444;
+}
+
+/* Tabelle bleibt sauber */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* optional: header fixieren (sehr wichtig UX!) */
+thead th {
+    position: sticky;
+    top: 0;
+    background: #2b2b2b;
+    z-index: 2;
+}
+
+/* rows styling */
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #444;
+    font-size: 14px;
 }

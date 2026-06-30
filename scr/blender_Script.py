@@ -1,3 +1,4 @@
+import math
 import bpy
 import sys
 import os
@@ -22,6 +23,7 @@ offset = float(argv[1])
 
 export_dir = os.path.dirname(obj_path)
 export_path = os.path.join(export_dir, "Grid.obj")
+
 
 # =========================
 # CLEAN SCENE
@@ -118,6 +120,12 @@ grid.scale = (grid_size * 0.5, grid_size * 0.5, 1)
 # =========================
 grid.matrix_world = rot
 
+grid.rotation_euler = (
+    grid.rotation_euler.x ,
+    grid.rotation_euler.y + math.radians(180),
+    grid.rotation_euler.z 
+)
+
 # =========================
 # APPLY POSITION
 # =========================
@@ -128,11 +136,15 @@ grid.location = Vector(center) + n * offset
 # =========================
 bpy.ops.object.select_all(action='DESELECT')
 grid.select_set(True)
+grid.rotation_euler[2] = math.radians(180)
 bpy.context.view_layer.objects.active = grid
 
 bpy.ops.wm.obj_export(
     filepath=export_path,
     export_selected_objects=True
+    
 )
+bpy.ops.wm.save_mainfile(filepath=os.path.join(export_dir, "Grid.blend"))
+
 
 print("Exportiert:", export_path)

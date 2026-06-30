@@ -1,8 +1,17 @@
 const consoleBox = document.getElementById("console");
 
-// ======================
-// LOGGING
-// ======================
+window.appendConsole = function (msg) {
+    consoleBox.textContent += msg + "\n";
+    consoleBox.scrollTop = consoleBox.scrollHeight;
+};
+
+function clearLog() {
+    consoleBox.textContent = "";
+}
+
+window.appendConsole = log;
+
+
 function log(msg) {
     consoleBox.textContent += msg + "\n";
     consoleBox.scrollTop = consoleBox.scrollHeight;
@@ -11,6 +20,18 @@ function log(msg) {
 function clearLog() {
     consoleBox.textContent = "";
 }
+
+
+document.getElementById("runSelected").onclick = async () => {
+
+    clearLog();
+
+    const projects = await getTableProjects();
+
+    await pywebview.api.run_pipeline(projects);
+};
+
+
 
 window.appendConsole = log;
 
@@ -49,9 +70,9 @@ async function loadProjects() {
             row.innerHTML = `
                 <td><input type="checkbox" class="run" checked></td>
                 <td>${p.name}</td>
-                <td><input type="checkbox" class="scan" ${p.scan ? "checked" : ""}></td>
-                <td><input type="checkbox" class="blend" ${p.blender ? "checked" : ""}></td>
-                <td><input type="checkbox" class="reproject" ${p.reproject ? "checked" : ""}></td>
+                <td><input type="checkbox" class="scan" ${!p.scan ? "checked" : ""}></td>
+                <td><input type="checkbox" class="blend" ${!p.blender ? "checked" : ""}></td>
+                <td><input type="checkbox" class="reproject" ${!p.reproject ? "checked" : ""}></td>
                 <td>${p.done ? "✅" : "⏳"}</td>
             `;
         });
@@ -113,7 +134,7 @@ document.getElementById("saveSettings").onclick = async () => {
 // ======================
 document.getElementById("runSelected").onclick = async () => {
 
-    clearLog();
+    
 
     const projects = await getTableProjects();
 
@@ -129,8 +150,7 @@ document.getElementById("runSelected").onclick = async () => {
 // ======================
 document.getElementById("runAll").onclick = async () => {
 
-    clearLog();
-
+    
     const projects = await pywebview.api.get_projects();
 
     const mapped = projects.map(p => ({
@@ -157,3 +177,4 @@ document.getElementById("resetState").onclick = async () => {
 
     await loadProjects();
 };
+

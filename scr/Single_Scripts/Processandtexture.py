@@ -48,7 +48,7 @@ for folder in folders:
     images = str(folder)
 
     commands = [
-
+        "-stdConsole",
         "-newScene",
 
         "-save",

@@ -5,26 +5,50 @@ from pathlib import Path
 import json
 from unittest import result
 from venv import create
+import configparser
 
 
 
 #Base
-ROOT_FOLDER = r"H:\Coding\RC Automation scripts\ScanLib"
-surface_type = "Auto"
-offset = 2
+# =========================
+# CONFIG LOAD
+# =========================
+config = configparser.ConfigParser()
+config.read("config.ini")
+
+
+# =========================
+# BASE
+# =========================
+ROOT_FOLDER = config.get("BASE", "ROOT_FOLDER")
+surface_type = config.get("BASE", "surface_type", fallback="Auto")
+offset = config.getint("BASE", "offset", fallback=2)
+
+
+# =========================
+# REALITYCAPTURE
+# =========================
+RC_EXE = config.get("RECAPTURE", "RC_EXE")
+TARGET_POLYS = config.getint("RECAPTURE", "TARGET_POLYS")
+EXPORT_FORMAT = config.get("RECAPTURE", "EXPORT_FORMAT")
+
+
+# =========================
+# BLENDER
+# =========================
+Blender_EXE = config.get("BLENDER", "Blender_EXE")
+
+SCRIPT = Path(__file__).parent / config.get(
+    "BLENDER",
+    "SCRIPT",
+    fallback="scr/blender_Script.py"
+)
 
 
 
-#RealityCapture Sektion
-RC_EXE = r"C:\Program Files\Epic Games\RealityScan_2.2\RealityScan.exe"
-TARGET_POLYS = 5_000_000
-EXPORT_FORMAT = "obj"
 
 
-#Blender Sektion
-Blender_EXE = r"C:\Program Files\Blender Foundation\Blender 5.0\blender.exe"
-SCRIPT =  Path(__file__).parent / ".\scr\blender_Script.py"
-
+Config_Path = "./config.ini"
 
 
 
@@ -134,6 +158,7 @@ for folder in folders:
         print("Starte RealityCapture...")
 
         commands_RTCFIRST = [
+            "-stdConsole",
             "-newScene",
             "-save",
             str(project),
@@ -187,21 +212,19 @@ for folder in folders:
         print("Reproject Schritt übersprungen.")
     else:
         print("Starte Reproject...")
-        xml = Path(__file__).parent / "./ReprojectSettings_Info.xml"
-
+        color_xml = config.get("RECAPTURE", "Color_Reproject")
+        info_xml = config.get("RECAPTURE", "Info_Reproject")
 
         
         commands_RTSECOND = [
+            "-stdConsole",
             "-load",
             str(project),
             "-importModel",
             str(folder / "Grid.obj"),
 
-            "-reprojectTexture",
-            "Model 2",
-            "Model 3",
-            str (xml),   # MUSS direkt hier sein
-
+            "-reprojectTexture", "Model 2",  "Model 3", str(color_xml),
+            "-reprojectTexture", "Model 1",  "Model 3", str(info_xml),
 
             
 

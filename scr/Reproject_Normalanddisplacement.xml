@@ -1,0 +1,9 @@
+<Configuration id="{8F3517E3-5632-40FE-BD10-9967EA8F299F}">
+  <entry key="reprojectionTool_supersampling" value="-1"/>
+  <entry key="reprojectionTool_resultModel" value="{140A8F94-5959-4A80-AFEE-0D6F2E99BF2D}Model 3"/>
+  <entry key="reprojectionTool_sourceModel" value="{62B91626-99FE-4168-99ED-2EBD05F467F2}Model 1"/>
+  <entry key="reprojectionTool_enableDisplacement" value="true"/>
+  <entry key="reprojectionTool_allowColor" value="false"/>
+  <entry key="reprojectionTool_normal" value="2"/>
+  <entry key="reprojectionTool_useCustomDistance" value="0"/>
+</Configuration>

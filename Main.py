@@ -1,3 +1,5 @@
+from asyncio import log
+import cmd
 from pathlib import Path
 import PIL 
 import numpy 
@@ -7,8 +9,8 @@ import configparser
 import json
 import subprocess
 import sys
-
 from webview import state
+
 
 
 
@@ -51,12 +53,33 @@ SCRIPT = Path(__file__).parent / config.get(
 
 
 
-
 Config_Path = "./config.ini"
 
 # =========================
 # FUNCTIONS
 # =========================
+
+window = None
+
+class ConsoleRedirect:
+    def __init__(self, window):
+        self.window = window
+
+    def write(self, message):
+        message = message.strip()
+        if message:
+            try:
+                self.window.evaluate_js(
+                    f"window.appendConsole({json.dumps(message)})"
+                )
+            except:
+                pass
+
+    def flush(self):
+        pass
+
+
+
 def run_rc(commands):
     cmd = [RC_EXE] + list(map(str, commands))
 
@@ -96,8 +119,8 @@ def init_state(folders):
 
     for folder in folders:
         data[folder.name] = {
-            "Scann": False,
-            "Blender": False,
+            "scann": False,
+            "blender": False,
             "reproject": False,
             "done": False
         }
@@ -162,6 +185,7 @@ def run_reconstruction(folder, state):
     project = folder / f"{folder.name}.rcproj"
 
     commands = [
+        "-stdConsole",
         "-newScene",
         "-save", str(project),
         "-addFolder", str(folder),
@@ -179,7 +203,7 @@ def run_reconstruction(folder, state):
 
     run_rc(commands)
 
-    state[folder.name]["Scann"] = True
+    state[folder.name]["scann"] = True
     save_state(state)
 
 
@@ -201,7 +225,7 @@ def run_blender_step(folder, state):
 
     run_blender(commands)
 
-    state[folder.name]["Blender"] = True
+    state[folder.name]["blender"] = True
     save_state(state)
 
 
@@ -212,9 +236,14 @@ def run_reprojection(folder, state):
     print("Bearbeite:", folder.name)
     project = folder / f"{folder.name}.rcproj"
 
-    xml = config.get("RECAPTURE", "ReprojectXML")
+
+    color_xml = Path(__file__).parent / config.get("RECAPTURE", "color_reproject")
+
+    info_xml = Path(__file__).parent / config.get("RECAPTURE", "info_reproject")
+
 
     commands = [
+        "-stdConsole",
         "-load",
         str(project),
         "-importModel",
@@ -222,7 +251,12 @@ def run_reprojection(folder, state):
         "-reprojectTexture",
         "Model 2",
         "Model 3",
-        xml,
+        str(color_xml),
+        "-reprojectTexture",
+        "Model 1",
+        "Model 3",
+        str(info_xml),
+
         "-exportModel",
         "Model 3",
         str(folder / f"{folder.name}_textures.obj"),
@@ -238,7 +272,7 @@ def run_reprojection(folder, state):
 
 
 def done(folder, state):
-    if state[folder.name]["Scann"] and state[folder.name]["Blender"] and state[folder.name]["reproject"]:
+    if state[folder.name]["scann"] and state[folder.name]["blender"] and state[folder.name]["reproject"]:
         print("Bearbeitung abgeschlossen:", folder.name)
     else:
         print("Bearbeitung noch nicht abgeschlossen:", folder.name)
@@ -268,6 +302,9 @@ def process_all(folder,
 
 class API:
 
+
+
+
     def get_projects(self):
         state = load_state()
         projects = []
@@ -278,12 +315,12 @@ class API:
             projects.append({
                 "name": folder.name,
                 "enabled": True,
-                "scan": s.get("Scann", False),
-                "blender": s.get("Blender", False),
+                "scan": s.get("scann", False),
+                "blender": s.get("blender", False),
                 "reproject": s.get("reproject", False),
                 "done": (
-                    s.get("Scann", False)
-                    and s.get("Blender", False)
+                    s.get("scann", False)
+                    and s.get("blender", False)
                     and s.get("reproject", False)
                 )
             })
@@ -350,11 +387,16 @@ class API:
         return "reset"
 
 
+if __name__ == "__main__":
+
+    window = webview.create_window(
+      "Material Automation",
+        "./Frontend/index.html",
+       js_api=API(),
+       
 
 
+)
 
-if __name__ == '__main__':
-    webview.create_window('Material Automation', './Frontend/index.html', js_api=API())
-    webview.start(debug=True, gui='edgehtml', http_server=True)
-    if not webview.windows:
-        sys.exit()
+
+webview.start(debug=False, gui="edgehtml", http_server=True)
